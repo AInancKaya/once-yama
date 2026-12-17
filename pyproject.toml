@@ -1,0 +1,24 @@
+[project]
+name = "once-yama"
+version = "0.1.0"
+description = "Which vulnerability should be patched first? CVSS, EPSS and a model, judged by what was exploited later"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "pandas>=2.2", "pyarrow>=17", "scikit-learn>=1.6", "truststore>=0.10"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
