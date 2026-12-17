@@ -1,5 +1,7 @@
 # once-yama ("patch first")
 
+[![CI](https://github.com/AInancKaya/once-yama/actions/workflows/ci.yml/badge.svg)](https://github.com/AInancKaya/once-yama/actions/workflows/ci.yml)
+
 **A team can patch 1,000 vulnerabilities per quarter. Which ones?**
 
 On a typical day in this study 261,000 published vulnerabilities (CVEs) are open and half of them are rated
@@ -8,6 +10,8 @@ exploited. This project goes back to 14 quarter days between June 2023 and Septe
 with what was known *then*, and checks which ones were added to that list in the next 90 days.
 
 ## Result
+
+![CVSS order catches 3% of the exploited CVEs, EPSS 11%, the own model 20%](docs/first-1000.svg)
 
 Share of the exploited CVEs that would have been patched in time (95% interval):
 
@@ -58,6 +62,7 @@ uv sync
 uv run python -m once_yama.data       # about 100 MB of tables from CISA, FIRST and NVD
 uv run python -m once_yama.study      # about 4 minutes
 uv run python -m once_yama.compare
+uv run python -m once_yama.chart
 uv run pytest
 ```
 
